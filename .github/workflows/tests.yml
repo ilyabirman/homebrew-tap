@@ -23,7 +23,7 @@ defaults:
 
 jobs:
   test-bot:
-    runs-on: macos-26
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 30
     permissions:
       actions: read
