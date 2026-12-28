@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: scripts/bump.sh <token>
 # Sets version and sha256 in Casks/<token>.rb from the newest zip or dmg on the cask's homepage.
+# Runs on Linux and macOS. Needs `brew install sevenzip`.
 set -euo pipefail
 
 cask="Casks/$1.rb"
@@ -13,18 +14,14 @@ file="$(grep -oE "ilyabirman-$1(-[0-9.]+)?\.${ext}" <<<"${page}" | sort -V | tai
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 curl -fsSL -o "${tmp}/${file}" "${homepage}download/${file}"
-case "${file}" in
-  *.zip) unzip -p "${tmp}/${file}" "${app}/Contents/Info.plist" >"${tmp}/Info.plist" ;;
-  *) # .dmg
-    hdiutil attach -quiet -nobrowse -readonly -mountpoint "${tmp}/mnt" "${tmp}/${file}"
-    trap 'hdiutil detach -quiet "${tmp}/mnt"; rm -rf "${tmp}"' EXIT
-    cp "${tmp}/mnt/${app}/Contents/Info.plist" "${tmp}/Info.plist"
-    ;;
-esac
+# In a dmg, the app is inside a folder named after the volume.
+# -sns- leaves out extended attributes, which 7-Zip would append to the plist.
+7zz e -so -sns- "${tmp}/${file}" "${app}/Contents/Info.plist" "*/${app}/Contents/Info.plist" >"${tmp}/Info.plist"
 
 # The same version that `brew livecheck` and `brew audit` read from the app.
-version="$(brew ruby -e 'require "bundle_version"; puts Homebrew::BundleVersion.from_info_plist(ARGV[0]).nice_version' "${tmp}/Info.plist")"
+version="$(brew ruby -e 'require "bundle_version"; require "plist"; puts Homebrew::BundleVersion.from_info_plist_content(Plist.parse_xml(ARGV[0])).nice_version' "${tmp}/Info.plist")"
 sha256="$(shasum -a 256 "${tmp}/${file}" | cut -d ' ' -f 1)"
 
-sed -i '' -E "s/^  version \".*\"/  version \"${version}\"/; s/^  sha256 \".*\"/  sha256 \"${sha256}\"/" "${cask}"
+sed -E "s/^  version \".*\"/  version \"${version}\"/; s/^  sha256 \".*\"/  sha256 \"${sha256}\"/" "${cask}" >"${tmp}/cask.rb"
+cp "${tmp}/cask.rb" "${cask}"
 echo "${version}"

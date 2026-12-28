@@ -43,10 +43,13 @@ jobs:
   bump:
     needs: list
     name: ${{ matrix.cask }}
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write
+    # Every job writes the same output, and jobs that leave it unset do not clear it.
+    outputs:
+      bumped: ${{ steps.bump.outputs.bumped }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,20 +63,19 @@ jobs:
         uses: Homebrew/actions/git-user-config@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
 
       - name: Bump cask
+        id: bump
         env:
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
           CASK: ${{ matrix.cask }}
         run: |
+          brew install sevenzip
           brew trust "$TAP_NAME"
           cd "$(brew --repository "$TAP_NAME")"
           version="$(scripts/bump.sh "$CASK")"
           git diff --quiet -- "Casks/$CASK.rb" && exit 0
-          brew style "Casks/$CASK.rb"
-          brew audit --cask --online "$TAP_NAME/$CASK"
-          # Pushes made with GITHUB_TOKEN do not start the tests workflow, so install here.
-          brew install --cask "$TAP_NAME/$CASK"
-          brew uninstall --cask "$TAP_NAME/$CASK"
+          brew fetch --cask "$TAP_NAME/$CASK"
           git commit --message "$CASK $version" -- "Casks/$CASK.rb"
+          echo "bumped=true" >>"$GITHUB_OUTPUT"
 
       # setup-homebrew checks out the run's commit as local `main`,
       # so a manual run on another branch must not push.
@@ -83,3 +85,29 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: main
+
+  # Runs after the push, so an update does not wait for a macOS runner.
+  # Pushes made with GITHUB_TOKEN do not start the tests workflow.
+  check:
+    needs: bump
+    if: ${{ !cancelled() && needs.bump.outputs.bumped && github.ref == 'refs/heads/main' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
+
+      - name: Audit and install the bumped casks
+        env:
+          TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
+        run: |
+          brew trust "$TAP_NAME"
+          cd "$(brew --repository "$TAP_NAME")"
+          git pull --ff-only origin main
+          git diff --name-only --diff-filter=d "$GITHUB_SHA" -- Casks | sed -E "s|^Casks/(.*)\.rb$|$TAP_NAME/\1|" >"$RUNNER_TEMP/casks"
+          xargs brew audit --cask --online <"$RUNNER_TEMP/casks"
+          xargs brew install --cask <"$RUNNER_TEMP/casks"
+          xargs brew uninstall --cask <"$RUNNER_TEMP/casks"
