@@ -14,9 +14,10 @@ file="$(grep -oE "ilyabirman-$1(-[0-9.]+)?\.${ext}" <<<"${page}" | sort -V | tai
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
 curl -fsSL -o "${tmp}/${file}" "${homepage}download/${file}"
-# In a dmg, the app is inside a folder named after the volume.
+# In a dmg, 7-Zip shows the app inside a folder named after the volume.
+[[ "${ext}" == dmg ]] && app="*/${app}"
 # -sns- leaves out extended attributes, which 7-Zip would append to the plist.
-7zz e -so -sns- "${tmp}/${file}" "${app}/Contents/Info.plist" "*/${app}/Contents/Info.plist" >"${tmp}/Info.plist"
+7zz e -so -sns- "${tmp}/${file}" "${app}/Contents/Info.plist" >"${tmp}/Info.plist"
 
 # The same version that `brew livecheck` and `brew audit` read from the app.
 version="$(brew ruby -e 'require "bundle_version"; require "plist"; puts Homebrew::BundleVersion.from_info_plist_content(Plist.parse_xml(ARGV[0])).nice_version' "${tmp}/Info.plist")"
