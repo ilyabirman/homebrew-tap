@@ -1,6 +1,6 @@
 cask "seret" do
-  version "1.0,462"
-  sha256 "23d56d283e468a9a0b4361f50dec160f4a38decc2f51fdf9646322d316225a9a"
+  version "1.0,599"
+  sha256 "b16fb1379f3c8793fb2dce6bc3c842e7b6ee58880e3ef87ebb1b57884b8785d9"
 
   url "https://ilyabirman.net/seret/download/ilyabirman-seret-#{version.csv.first}.zip"
   name "Seret"
