@@ -107,7 +107,7 @@ jobs:
           brew trust "$TAP_NAME"
           cd "$(brew --repository "$TAP_NAME")"
           git pull --ff-only origin main
-          git diff --name-only --diff-filter=d "$GITHUB_SHA" -- Casks | sed -E "s|^Casks/(.*)\.rb$|$TAP_NAME/\1|" >"$RUNNER_TEMP/casks"
-          xargs brew audit --cask --online <"$RUNNER_TEMP/casks"
-          xargs brew install --cask <"$RUNNER_TEMP/casks"
-          xargs brew uninstall --cask <"$RUNNER_TEMP/casks"
+          # xargs checks every cask, even after one fails, and then fails the step.
+          git diff --name-only --diff-filter=d "$GITHUB_SHA" -- Casks |
+            sed -E "s|^Casks/(.*)\.rb$|$TAP_NAME/\1|" |
+            xargs -n 1 bash -exc 'brew audit --cask --online "$1"; brew install --cask "$1"; brew uninstall --cask "$1"' check
