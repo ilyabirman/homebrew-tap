@@ -9,8 +9,8 @@ severity_min: "medium"
 
 The maintainer wants as little code as possible in `scripts/`.
 
-- Use Bash and the tools that come with macOS or Homebrew, such as `curl`, `sed`, `unzip`, `hdiutil`, `shasum` and `brew`. Flag any use of Perl.
-- Use the macOS (BSD) forms of the tools, for example `sed -i ''`, because the scripts run on macOS runners and on Macs.
+- Use Bash, `brew`, `7zz` from Homebrew's `sevenzip`, and tools that both Ubuntu and macOS have, such as `curl`, `sed` and `shasum`. Flag any use of Perl.
+- Use only options that work in both the GNU and the BSD forms of the tools, because the scripts run on Ubuntu runners and on Macs. Flag `sed -i`: its two forms are incompatible.
 - Keep the scripts clean under `shellcheck -o all`.
 - Flag a change that adds code without need: a longer way to do what a shorter line already does, or a check for a case that cannot happen.
 
@@ -25,5 +25,5 @@ perl -pi -e "s/^  version \".*\"/  version \"${version}\"/" "${cask}"
 ### Good example
 
 ```bash
-sed -i '' -E "s/^  version \".*\"/  version \"${version}\"/" "${cask}"
+sed -E "s/^  version \".*\"/  version \"${version}\"/" "${cask}" >"${tmp}/cask.rb"
 ```

@@ -2,8 +2,10 @@
 
 Each app is one cask in `Casks/<token>.rb`.
 The daily `bump` workflow updates every cask in that folder with `scripts/bump.sh`.
-Each cask gets its own job, so a broken cask does not stop the others.
-A manual run on a branch other than `main` checks the casks but pushes nothing.
+Each cask gets its own job on Ubuntu, so a broken cask does not stop the others.
+After a cask is updated on `main`, a macOS job audits, installs and uninstalls it.
+If that job fails, the update is already published, so fix the cask or revert the commit.
+A manual run on a branch other than `main` only tries the update: it pushes nothing and starts no macOS job.
 macOS jobs run on the runner from the `MACOS_RUNNER` repository variable, or on GitHub's `macos-26` if it is not set.
 
 ## Write the cask
@@ -25,7 +27,7 @@ If the file name has no version, the `url` ends with `?v=#{version}`, as in `bel
 The site ignores this parameter, but `brew audit` needs a version in the `url` to accept a `sha256`.
 Keep the `livecheck` block from `seret.rb`, so `brew livecheck` and `brew audit` agree with `version`.
 
-If the first three assumptions break, the bump workflow fails on `bump.sh` or on `brew audit`, and the cask stays unchanged.
+If the first three assumptions break, the bump workflow fails on `bump.sh` or on `brew fetch`, and the cask stays unchanged.
 
 ## Allow apps that are not notarized
 
@@ -47,6 +49,7 @@ Then add the `postflight_steps` block from `bell.rb` and explain the Gatekeeper 
 brew style Casks/<token>.rb
 brew audit --cask --new --online megadevelopers/tap/<token>
 brew install --cask megadevelopers/tap/<token>
+brew install sevenzip   # bump.sh reads the archives with it
 scripts/bump.sh <token>
 ```
 
