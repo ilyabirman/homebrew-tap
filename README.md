@@ -62,11 +62,6 @@ brew uninstall --cask seret         # remove the app
 brew uninstall --cask --zap seret   # also remove its settings
 ```
 
-### Missing an app?
-
-Open an [issue](https://github.com/ilyabirman/homebrew-tap/issues/new?template=app.yml) with a link to the app's page.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
-
 ### License
 
 The recipes and scripts are under the [BSD 2-Clause License](LICENSE).
@@ -122,11 +117,6 @@ xattr -dr com.apple.quarantine /Applications/Bell.app
 brew uninstall --cask seret         # удалить приложение
 brew uninstall --cask --zap seret   # удалить вместе с настройками
 ```
-
-### Нет нужного приложения?
-
-Откройте [issue](https://github.com/ilyabirman/homebrew-tap/issues/new?template=app.yml) со ссылкой на страницу приложения.
-Как добавить cask, описано в [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Лицензия
 
