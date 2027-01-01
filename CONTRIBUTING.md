@@ -48,7 +48,7 @@ Then add the `postflight_steps` block from `bell.rb` and explain the Gatekeeper 
 ```sh
 brew style Casks/<token>.rb
 brew audit --cask --new --online ilyabirman/tap/<token>
-brew install --cask ilyabirman/tap/<token>
+brew install ilyabirman/tap/<token>
 brew install sevenzip   # bump.sh reads the archives with it
 scripts/bump.sh <token>
 ```
