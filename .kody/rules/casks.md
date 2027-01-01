@@ -7,7 +7,7 @@ severity_min: "high"
 
 ## Instructions
 
-The daily `bump` workflow updates every cask with `scripts/bump.sh`, which rewrites only the `version` and `sha256` lines. Check that a cask:
+The scheduled `bump` workflow updates every cask with `scripts/bump.sh`, which rewrites only the `version` and `sha256` lines. Check that a cask:
 
 - Has a `livecheck` block with `url :url` and `strategy :extract_plist`, so that `brew livecheck` and `brew audit --online` agree with `version`.
 - Builds the download file name from `version.csv.first` when the author's file name contains a version.

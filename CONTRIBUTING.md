@@ -1,7 +1,7 @@
 # Adding an app
 
 Each app is one cask in `Casks/<token>.rb`.
-The daily `bump` workflow updates every cask in that folder with `scripts/bump.sh`.
+The scheduled `bump` workflow updates every cask in that folder with `scripts/bump.sh`.
 Each cask gets its own job on Ubuntu, so a broken cask does not stop the others.
 After a cask is updated on `main`, a macOS job audits, installs and uninstalls it.
 If that job fails, the update is already published, so fix the cask or revert the commit.
