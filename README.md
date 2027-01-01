@@ -14,8 +14,8 @@
 ## English
 
 > [!NOTE]
-> Bell and Wake Up Soon are downloaded from the author's website.
-> Seret is downloaded from this repository's [releases](https://github.com/ilyabirman/homebrew-tap/releases), which hold unmodified copies of the file from the website.
+> Homebrew downloads the apps from this repository's [releases](https://github.com/ilyabirman/homebrew-tap/releases).
+> They hold unmodified copies of the files from the author's website.
 
 ### Apps
 
@@ -41,8 +41,7 @@ brew upgrade
 ```
 
 Every six hours, a GitHub Actions workflow checks the author's website.
-It updates a recipe when it finds a new version.
-It also updates the recipe when the author uploads a new build under the same file name.
+When it finds a new version or a new build, it copies the file to a release and updates the recipe.
 
 ### Gatekeeper
 
@@ -71,8 +70,8 @@ The app icons in `assets/` and the files in the releases belong to the apps' aut
 ## Русский
 
 > [!NOTE]
-> Вейкапсун и Колокол скачиваются с сайта автора.
-> Серет скачивается из [релизов](https://github.com/ilyabirman/homebrew-tap/releases) этого репозитория: там лежат неизменённые копии файла с сайта.
+> Homebrew скачивает приложения из [релизов](https://github.com/ilyabirman/homebrew-tap/releases) этого репозитория.
+> Там лежат неизменённые копии файлов с сайта автора.
 
 ### Приложения
 
@@ -98,8 +97,7 @@ brew upgrade
 ```
 
 Раз в шесть часов GitHub Actions проверяет сайт автора.
-Если там вышла новая версия, рецепт обновляется.
-Рецепт обновляется и тогда, когда автор выкладывает новую сборку под тем же именем файла.
+Если там появилась новая версия или сборка, файл копируется в релиз, а рецепт обновляется.
 
 ### Gatekeeper
 

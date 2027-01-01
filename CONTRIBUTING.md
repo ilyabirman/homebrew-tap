@@ -6,12 +6,13 @@ Each cask gets its own job on Ubuntu, so a broken cask does not stop the others.
 After a cask is updated on `main`, a macOS job audits, installs and uninstalls it.
 If that job fails, the update is already published, so fix the cask or revert the commit.
 A manual run on a branch other than `main` only tries the update: it pushes no commits and starts no macOS job.
-But on any branch, it publishes the [release](#download-from-a-github-release) that a cask needs if that release does not exist yet.
+But on any branch, it publishes the [releases](#how-the-releases-work) that the casks need and that do not exist yet.
 macOS jobs run on the runner from the `MACOS_RUNNER` repository variable, or on GitHub's `macos-26` if it is not set.
 
 ## Write the cask
 
-Use `wake-up-soon.rb` as the template, or `bell.rb` if the file name has no version.
+Get the author's permission to publish copies of the files in this repository's releases.
+Use `seret.rb` as the template, or `bell.rb` if the file name has no version, and replace the token in the `url` and in the `livecheck` block.
 `scripts/bump.sh` relies on these assumptions about the author's site:
 
 - The `homepage` links to `ilyabirman-<token>-<version>.zip` or `.dmg`, or to `ilyabirman-<token>.zip` if the file name has no version.
@@ -23,30 +24,30 @@ Use `wake-up-soon.rb` as the template, or `bell.rb` if the file name has no vers
 `version` is the version that Homebrew reads from the app's `Info.plist`.
 Usually it is `"<CFBundleShortVersionString>,<CFBundleVersion>"`.
 If `CFBundleVersion` repeats the short version, as Bell's `1` and `1.0` do, Homebrew uses only `<CFBundleShortVersionString>`.
-The `url` builds the file name from `version.csv.first`.
-If the file name has no version, the `url` ends with `?v=#{version}`, as in `bell.rb`.
-The site ignores this parameter, but `brew audit` needs a version in the `url` to accept a `sha256`.
-Keep the `livecheck` block from the template, so `brew livecheck` and `brew audit` agree with `version`.
+The `url` builds the release tag from `version` and the file name from `version.csv.first`.
+The `livecheck` block reads the version from the release tags, so `brew livecheck` and `brew audit` agree with `version`.
 
 If the first three assumptions break, the bump workflow fails on `bump.sh` or on `brew fetch`, and the cask stays unchanged.
 
-## Download from a GitHub release
+Before you merge the cask, run the `bump` workflow on its branch. It creates the release, and without it the install fails.
 
-When the author uploads a new build under the same file name, the cask's `sha256` is wrong until the next `bump`, and the install fails.
-To avoid that, `seret.rb` downloads a copy from this repository's releases.
+## How the releases work
 
-In the `bump` workflow, `bump.sh` downloads the author's file, creates the release and only then updates the cask.
+The author can replace a file on the website under the same name.
+If Homebrew downloaded from there, the cask's `sha256` would be wrong until the next `bump`, and the install would fail.
+So every cask downloads a copy from this repository's releases, and the tag is `<token>-<version>` with `-` instead of the comma.
+
+In the `bump` workflow, `bump.sh` downloads the author's file, creates the release if it does not exist and only then updates the cask.
+Then `brew fetch` downloads the file from the release and compares it with the cask's `sha256`.
 On your computer, `bump.sh` updates the cask but does not create a release.
-The release description says that the sources of the bundled open source libraries are on the `homepage`.
-The LGPL requires that, so check that the author publishes them there.
-If the author uploads a new build and does not raise `CFBundleVersion`, the workflow fails on `brew fetch`, because the release for that version keeps the old file.
 
-To do the same for another app:
+If the author replaces a file but the version stays the same, the release keeps the old file, and the workflow fails on `brew fetch` with a checksum mismatch.
+Users keep installing the old file, and the workflow fails on every run until someone acts.
+This is most likely for Bell, whose version has no build number.
+Ask the author to raise `CFBundleVersion`.
 
-1. Get the author's permission to redistribute the files.
-2. Add the cask with the author's `url` first. `brew audit --new` rejects downloads from a GitHub repository with few stars.
-3. In a second pull request, copy the `url` and the `livecheck` block from `seret.rb` and replace the token in both. The `livecheck` block reads the version from the release tags.
-4. Run the `bump` workflow on that branch before you merge. It creates the release, and without it the install fails.
+The release description sends people to the `homepage` for the sources of LGPL libraries.
+If an app contains such libraries, as Seret does, check that the author publishes their sources there.
 
 ## Allow apps that are not notarized
 
@@ -66,11 +67,18 @@ Then add the `postflight_steps` block from `bell.rb` and explain the Gatekeeper 
 
 ```sh
 brew style Casks/<token>.rb
-brew audit --cask --new --online ilyabirman/tap/<token>
-brew install --cask ilyabirman/tap/<token>
 brew install sevenzip   # bump.sh reads the archives with it
 scripts/bump.sh <token>
 ```
+
+After the `bump` workflow has created the release:
+
+```sh
+brew audit --cask --online ilyabirman/tap/<token>
+brew install --cask ilyabirman/tap/<token>
+```
+
+Do not add `--new` to this `brew audit`: together with `--online`, it rejects downloads from a GitHub repository with few stars.
 
 ## Add the app to the README
 

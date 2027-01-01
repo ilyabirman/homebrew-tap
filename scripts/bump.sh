@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: scripts/bump.sh <token>
 # Sets version and sha256 in Casks/<token>.rb from the newest zip or dmg on the cask's homepage.
-# In GitHub Actions, first copies the file to a release if the cask downloads from this repository's releases.
+# In this repository's GitHub Actions, first copies the file to a release, because the casks download from there.
 # Runs on Linux and macOS. Needs `brew install sevenzip`.
 set -euo pipefail
 
@@ -24,15 +24,14 @@ curl -fsSL -o "${tmp}/${file}" "${homepage}download/${file}"
 version="$(brew ruby -e 'require "bundle_version"; require "plist"; puts Homebrew::BundleVersion.from_info_plist_content(Plist.parse_xml(ARGV[0])).nice_version' "${tmp}/Info.plist")"
 sha256="$(shasum -a 256 "${tmp}/${file}" | cut -d ' ' -f 1)"
 
-# Only GitHub Actions sets this variable, so a local run creates no release.
-repository="${GITHUB_REPOSITORY:-}"
-# The release comes first, so that the cask never points to a release that does not exist.
-if [[ -n "${repository}" ]] && grep -q "^  url \"https://github.com/${repository}/releases/" "${cask}"
+repository=ilyabirman/homebrew-tap
+# The release comes before the cask that points to it. A local run or a fork publishes nothing.
+if [[ "${GITHUB_REPOSITORY:-}" == "${repository}" ]]
 then
   tag="$1-${version//,/-}"
-  # The LGPL requires clear directions to the sources of the bundled libraries.
+  # The LGPL requires directions to the sources of the libraries in Seret.
   notes="Unmodified copy of the file from ${homepage}
-The app belongs to its author. The sources of the open source libraries in it are on the same page."
+The app belongs to its authors. If it contains LGPL libraries, their sources are on the same page."
   # Unlike `gh release view`, `gh api` does not find a draft left by an interrupted upload.
   gh api --silent "repos/${repository}/releases/tags/${tag}" ||
     gh release create "${tag}" "${tmp}/${file}" --repo "${repository}" --notes "${notes}" >&2

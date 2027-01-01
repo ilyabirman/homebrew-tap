@@ -9,9 +9,9 @@ cask "seret" do
 
   livecheck do
     url :url
-    regex(/^seret-(.+)-(.+)$/i)
+    regex(/^seret-(\d.*)$/i)
     strategy :git do |tags, regex|
-      tags.filter_map { |tag| tag.match(regex)&.captures&.join(",") }
+      tags.filter_map { |tag| tag[regex, 1]&.tr("-", ",") }
     end
   end
 
