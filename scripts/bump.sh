@@ -8,12 +8,12 @@ cask="Casks/$1.rb"
 homepage="$(sed -nE 's/^  homepage "(.*)"/\1/p' "${cask}")"
 ext="$(sed -nE 's/^  url ".*\.(zip|dmg).*"/\1/p' "${cask}")"
 app="$(sed -nE 's/^  app "([^"]*)".*/\1/p' "${cask}")"
-page="$(curl -fsSL "${homepage}")"
+page="$(curl -fsSL --connect-timeout 20 --retry 5 "${homepage}")"
 file="$(grep -oE "ilyabirman-$1(-[0-9.]+)?\.${ext}" <<<"${page}" | sort -V | tail -n 1)"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
-curl -fsSL -o "${tmp}/${file}" "${homepage}download/${file}"
+curl -fsSL --connect-timeout 20 --retry 5 -o "${tmp}/${file}" "${homepage}download/${file}"
 # In a dmg, 7-Zip shows the app inside a folder named after the volume.
 [[ "${ext}" == dmg ]] && app="*/${app}"
 # -sns- leaves out extended attributes, which 7-Zip would append to the plist.
