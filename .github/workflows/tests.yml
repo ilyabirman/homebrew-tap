@@ -23,6 +23,8 @@ defaults:
 
 jobs:
   test-bot:
+    # Paused: GitHub often has no free macOS runner. Delete this condition to run the job again.
+    if: false
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 30
     permissions:
