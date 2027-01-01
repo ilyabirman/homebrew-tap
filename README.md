@@ -14,7 +14,8 @@
 ## English
 
 > [!NOTE]
-> The tap holds only install recipes. Every download comes from the author's website.
+> Homebrew downloads the apps from this repository's [releases](https://github.com/ilyabirman/homebrew-tap/releases).
+> They hold unmodified copies of the files from the author's website.
 
 ### Apps
 
@@ -40,8 +41,7 @@ brew upgrade
 ```
 
 Every six hours, a GitHub Actions workflow checks the author's website.
-It updates a recipe when it finds a new version.
-It also updates the recipe when the author uploads a new build under the same file name.
+When it finds a new version or a new build, it copies the file to a release and updates the recipe.
 
 ### Gatekeeper
 
@@ -65,12 +65,13 @@ brew uninstall --cask --zap seret   # also remove its settings
 ### License
 
 The recipes and scripts are under the [BSD 2-Clause License](LICENSE).
-The app icons in `assets/` belong to the apps' authors.
+The app icons in `assets/` and the files in the releases belong to the apps' authors.
 
 ## Русский
 
 > [!NOTE]
-> В tap'е лежат только рецепты установки. Все файлы скачиваются с сайта автора.
+> Homebrew скачивает приложения из [релизов](https://github.com/ilyabirman/homebrew-tap/releases) этого репозитория.
+> Там лежат неизменённые копии файлов с сайта автора.
 
 ### Приложения
 
@@ -96,8 +97,7 @@ brew upgrade
 ```
 
 Раз в шесть часов GitHub Actions проверяет сайт автора.
-Если там вышла новая версия, рецепт обновляется.
-Рецепт обновляется и тогда, когда автор выкладывает новую сборку под тем же именем файла.
+Если там появилась новая версия или сборка, файл копируется в релиз, а рецепт обновляется.
 
 ### Gatekeeper
 
@@ -121,4 +121,4 @@ brew uninstall --cask --zap seret   # удалить вместе с настр�
 ### Лицензия
 
 Рецепты и скрипты распространяются по [лицензии BSD 2-Clause](LICENSE).
-Иконки приложений в `assets/` принадлежат авторам приложений.
+Иконки приложений в `assets/` и файлы в релизах принадлежат авторам приложений.

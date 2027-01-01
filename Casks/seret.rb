@@ -2,14 +2,17 @@ cask "seret" do
   version "1.1,661"
   sha256 "9c9a56b1d4bbc2963a8e28571deac74768184c666b570baaaabd375501876b37"
 
-  url "https://ilyabirman.net/seret/download/ilyabirman-seret-#{version.csv.first}.zip"
+  url "https://github.com/ilyabirman/homebrew-tap/releases/download/seret-#{version.tr(",", "-")}/ilyabirman-seret-#{version.csv.first}.zip"
   name "Seret"
   desc "Video player"
   homepage "https://ilyabirman.net/seret/"
 
   livecheck do
     url :url
-    strategy :extract_plist
+    regex(/^seret-(\d.*)$/i)
+    strategy :git do |tags, regex|
+      tags.filter_map { |tag| tag[regex, 1]&.tr("-", ",") }
+    end
   end
 
   depends_on arch: :arm64

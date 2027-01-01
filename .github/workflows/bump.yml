@@ -65,6 +65,8 @@ jobs:
       - name: Bump cask
         id: bump
         env:
+          # bump.sh creates releases with it
+          GH_TOKEN: ${{ github.token }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
           CASK: ${{ matrix.cask }}
         run: |
@@ -72,8 +74,9 @@ jobs:
           brew trust "$TAP_NAME"
           cd "$(brew --repository "$TAP_NAME")"
           version="$(scripts/bump.sh "$CASK")"
-          git diff --quiet -- "Casks/$CASK.rb" && exit 0
+          # Fails if the author replaced the file without a new version: the release keeps the old file.
           brew fetch --cask "$TAP_NAME/$CASK"
+          git diff --quiet -- "Casks/$CASK.rb" && exit 0
           git commit --message "$CASK $version" -- "Casks/$CASK.rb"
           echo "bumped=true" >>"$GITHUB_OUTPUT"
 
