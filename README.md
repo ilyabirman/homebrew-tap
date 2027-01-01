@@ -1,34 +1,33 @@
 <h1 align="center">macOS apps for Homebrew</h1>
 
 <p align="center">
-  Unofficial <a href="https://brew.sh">Homebrew</a> tap for macOS apps
+  <a href="https://brew.sh">Homebrew</a> tap for <a href="https://ilyabirman.net">Ilya Birman</a>'s macOS apps
 </p>
 
 <p align="center">
-  <a href="https://github.com/megadevelopers/homebrew-tap/actions/workflows/tests.yml"><img src="https://github.com/megadevelopers/homebrew-tap/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-  <a href="https://github.com/megadevelopers/homebrew-tap/actions/workflows/bump.yml"><img src="https://github.com/megadevelopers/homebrew-tap/actions/workflows/bump.yml/badge.svg" alt="bump"></a>
+  <a href="https://github.com/ilyabirman/homebrew-tap/actions/workflows/tests.yml"><img src="https://github.com/ilyabirman/homebrew-tap/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/ilyabirman/homebrew-tap/actions/workflows/bump.yml"><img src="https://github.com/ilyabirman/homebrew-tap/actions/workflows/bump.yml/badge.svg" alt="bump"></a>
 </p>
 
 <p align="center"><a href="#english">English</a> · <a href="#русский">Русский</a></p>
 
 ## English
 
-> [!IMPORTANT]
-> This tap is not affiliated with Ilya Birman. The apps and their icons belong to him.
+> [!NOTE]
 > The tap holds only install recipes. Every download comes from the author's website.
 
 ### Apps
 
 | | App | Install |
 | :---: | --- | --- |
-| <img src="assets/bell.png" width="64" alt="Bell icon"> | [Bell](https://ilyabirman.net/bell/)<br>Rings at random times as a cue to pause. Apple Silicon, macOS 14.8 or later. | `brew install --cask megadevelopers/tap/bell` |
-| <img src="assets/seret.png" width="64" alt="Seret icon"> | [Seret](https://ilyabirman.net/seret/)<br>Video player. Apple Silicon, macOS 14 or later. | `brew install --cask megadevelopers/tap/seret` |
-| <img src="assets/wake-up-soon.png" width="64" alt="Wake Up Soon icon"> | [Wake Up Soon](https://ilyabirman.net/wake-up-soon/)<br>Shows in the menu bar how much time is left to sleep. macOS 13.3 or later. | `brew install --cask megadevelopers/tap/wake-up-soon` |
+| <img src="assets/bell.png" width="64" alt="Bell icon"> | [Bell](https://ilyabirman.net/bell/)<br>Rings at random times as a cue to pause. Apple Silicon, macOS 14.8 or later. | `brew install --cask ilyabirman/tap/bell` |
+| <img src="assets/seret.png" width="64" alt="Seret icon"> | [Seret](https://ilyabirman.net/seret/)<br>Video player. Apple Silicon, macOS 14 or later. | `brew install --cask ilyabirman/tap/seret` |
+| <img src="assets/wake-up-soon.png" width="64" alt="Wake Up Soon icon"> | [Wake Up Soon](https://ilyabirman.net/wake-up-soon/)<br>Shows in the menu bar how much time is left to sleep. macOS 13.3 or later. | `brew install --cask ilyabirman/tap/wake-up-soon` |
 
 ### Install
 
 ```sh
-brew install --cask megadevelopers/tap/seret
+brew install --cask ilyabirman/tap/seret
 ```
 
 This command adds the tap and trusts only the `seret` cask.
@@ -65,7 +64,7 @@ brew uninstall --cask --zap seret   # also remove its settings
 
 ### Missing an app?
 
-Open an [issue](https://github.com/megadevelopers/homebrew-tap/issues/new?template=app.yml) with a link to the app's page.
+Open an [issue](https://github.com/ilyabirman/homebrew-tap/issues/new?template=app.yml) with a link to the app's page.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a cask.
 
 ### License
@@ -75,22 +74,21 @@ The app icons in `assets/` belong to the apps' authors.
 
 ## Русский
 
-> [!IMPORTANT]
-> Этот tap не связан с Ильёй Бирманом. Приложения и их иконки принадлежат ему.
+> [!NOTE]
 > В tap'е лежат только рецепты установки. Все файлы скачиваются с сайта автора.
 
 ### Приложения
 
 | | Приложение | Установка |
 | :---: | --- | --- |
-| <img src="assets/wake-up-soon.png" width="64" alt="Иконка Вейкапсуна"> | [Вейкапсун](https://ilyabirman.ru/wake-up-soon/)<br>Показывает в строке меню, сколько осталось спать. macOS 13.3 и новее. | `brew install --cask megadevelopers/tap/wake-up-soon` |
-| <img src="assets/bell.png" width="64" alt="Иконка Колокола"> | [Колокол](https://ilyabirman.ru/bell/)<br>Звонит в случайные моменты, чтобы напомнить остановиться. Apple Silicon, macOS 14.8 и новее. | `brew install --cask megadevelopers/tap/bell` |
-| <img src="assets/seret.png" width="64" alt="Иконка Серета"> | [Серет](https://ilyabirman.ru/seret/)<br>Видеоплеер. Apple Silicon, macOS 14 и новее. | `brew install --cask megadevelopers/tap/seret` |
+| <img src="assets/wake-up-soon.png" width="64" alt="Иконка Вейкапсуна"> | [Вейкапсун](https://ilyabirman.ru/wake-up-soon/)<br>Показывает в строке меню, сколько осталось спать. macOS 13.3 и новее. | `brew install --cask ilyabirman/tap/wake-up-soon` |
+| <img src="assets/bell.png" width="64" alt="Иконка Колокола"> | [Колокол](https://ilyabirman.ru/bell/)<br>Звонит в случайные моменты, чтобы напомнить остановиться. Apple Silicon, macOS 14.8 и новее. | `brew install --cask ilyabirman/tap/bell` |
+| <img src="assets/seret.png" width="64" alt="Иконка Серета"> | [Серет](https://ilyabirman.ru/seret/)<br>Видеоплеер. Apple Silicon, macOS 14 и новее. | `brew install --cask ilyabirman/tap/seret` |
 
 ### Установка
 
 ```sh
-brew install --cask megadevelopers/tap/seret
+brew install --cask ilyabirman/tap/seret
 ```
 
 Команда подключает tap и доверяет только cask'у `seret`.
@@ -127,7 +125,7 @@ brew uninstall --cask --zap seret   # удалить вместе с настр�
 
 ### Нет нужного приложения?
 
-Откройте [issue](https://github.com/megadevelopers/homebrew-tap/issues/new?template=app.yml) со ссылкой на страницу приложения.
+Откройте [issue](https://github.com/ilyabirman/homebrew-tap/issues/new?template=app.yml) со ссылкой на страницу приложения.
 Как добавить cask, описано в [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Лицензия
