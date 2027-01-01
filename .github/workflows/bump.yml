@@ -2,8 +2,8 @@ name: bump
 
 on:
   schedule:
-    # Every day at 06:17 UTC
-    - cron: 17 6 * * *
+    # A run fails when the author's site does not answer its runner. The next run gets a new runner.
+    - cron: 17 */6 * * *
   workflow_dispatch:
 
 permissions: {}

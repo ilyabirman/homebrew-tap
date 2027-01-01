@@ -39,7 +39,7 @@ See [Tap Trust](https://docs.brew.sh/Tap-Trust) for how Homebrew trusts third-pa
 brew upgrade
 ```
 
-Once a day, a GitHub Actions workflow checks the author's website.
+Every six hours, a GitHub Actions workflow checks the author's website.
 It updates a recipe when it finds a new version.
 It also updates the recipe when the author uploads a new build under the same file name.
 
@@ -100,7 +100,7 @@ brew install --cask ilyabirman/tap/seret
 brew upgrade
 ```
 
-Раз в день GitHub Actions проверяет сайт автора.
+Раз в шесть часов GitHub Actions проверяет сайт автора.
 Если там вышла новая версия, рецепт обновляется.
 Рецепт обновляется и тогда, когда автор выкладывает новую сборку под тем же именем файла.
 
