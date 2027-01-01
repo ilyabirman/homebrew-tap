@@ -23,7 +23,9 @@ defaults:
 
 jobs:
   test-bot:
-    runs-on: macos-26
+    # Paused: GitHub often has no free macOS runner. Delete this condition to run the job again.
+    if: false
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 30
     permissions:
       actions: read
@@ -33,7 +35,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # 2026.12.14.1
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 

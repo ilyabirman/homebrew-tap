@@ -1,8 +1,8 @@
 cask "seret" do
-  version "1.0,462"
-  sha256 "23d56d283e468a9a0b4361f50dec160f4a38decc2f51fdf9646322d316225a9a"
+  version "1.1,661"
+  sha256 "9c9a56b1d4bbc2963a8e28571deac74768184c666b570baaaabd375501876b37"
 
-  url "https://github.com/megadevelopers/homebrew-tap/releases/download/seret-#{version.tr(",", "-")}/ilyabirman-seret-#{version.csv.first}.zip"
+  url "https://github.com/ilyabirman/homebrew-tap/releases/download/seret-#{version.tr(",", "-")}/ilyabirman-seret-#{version.csv.first}.zip"
   name "Seret"
   desc "Video player"
   homepage "https://ilyabirman.net/seret/"

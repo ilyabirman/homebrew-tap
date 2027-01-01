@@ -1,10 +1,13 @@
 # Adding an app
 
 Each app is one cask in `Casks/<token>.rb`.
-The daily `bump` workflow updates every cask in that folder with `scripts/bump.sh`.
-Each cask gets its own job, so a broken cask does not stop the others.
-A manual run on a branch other than `main` checks the casks but pushes no commits.
-On any branch, it creates a [release](#download-from-a-github-release) that a cask needs and that does not exist yet.
+The scheduled `bump` workflow updates every cask in that folder with `scripts/bump.sh`.
+Each cask gets its own job on Ubuntu, so a broken cask does not stop the others.
+After a cask is updated on `main`, a macOS job audits, installs and uninstalls it.
+If that job fails, the update is already published, so fix the cask or revert the commit.
+A manual run on a branch other than `main` only tries the update: it pushes no commits and starts no macOS job.
+But on any branch, it publishes the [release](#download-from-a-github-release) that a cask needs if that release does not exist yet.
+macOS jobs run on the runner from the `MACOS_RUNNER` repository variable, or on GitHub's `macos-26` if it is not set.
 
 ## Write the cask
 
@@ -25,25 +28,25 @@ If the file name has no version, the `url` ends with `?v=#{version}`, as in `bel
 The site ignores this parameter, but `brew audit` needs a version in the `url` to accept a `sha256`.
 Keep the `livecheck` block from the template, so `brew livecheck` and `brew audit` agree with `version`.
 
-If the first three assumptions break, the bump workflow fails on `bump.sh` or on `brew audit`, and the cask stays unchanged.
+If the first three assumptions break, the bump workflow fails on `bump.sh` or on `brew fetch`, and the cask stays unchanged.
 
 ## Download from a GitHub release
 
 When the author uploads a new build under the same file name, the cask's `sha256` is wrong until the next `bump`, and the install fails.
 To avoid that, `seret.rb` downloads a copy from this repository's releases.
 
-In the `bump` workflow, `bump.sh` downloads the author's file, creates the release with `scripts/mirror.sh` and only then updates the cask.
+In the `bump` workflow, `bump.sh` downloads the author's file, creates the release and only then updates the cask.
 On your computer, `bump.sh` updates the cask but does not create a release.
 The release description says that the sources of the bundled open source libraries are on the `homepage`.
 The LGPL requires that, so check that the author publishes them there.
-If the author uploads a new build and does not raise `CFBundleVersion`, the workflow fails, because the release for that version already exists.
+If the author uploads a new build and does not raise `CFBundleVersion`, the workflow fails on `brew fetch`, because the release for that version keeps the old file.
 
 To do the same for another app:
 
 1. Get the author's permission to redistribute the files.
 2. Add the cask with the author's `url` first. `brew audit --new` rejects downloads from a GitHub repository with few stars.
-3. In a second pull request, copy the `url` and the `livecheck` block from `seret.rb`. The `livecheck` block reads the version from the release tags.
-4. Run the `bump` workflow on that branch. It creates the release, and without it the tests fail.
+3. In a second pull request, copy the `url` and the `livecheck` block from `seret.rb` and replace the token in both. The `livecheck` block reads the version from the release tags.
+4. Run the `bump` workflow on that branch before you merge. It creates the release, and without it the install fails.
 
 ## Allow apps that are not notarized
 
@@ -63,8 +66,9 @@ Then add the `postflight_steps` block from `bell.rb` and explain the Gatekeeper 
 
 ```sh
 brew style Casks/<token>.rb
-brew audit --cask --new --online megadevelopers/tap/<token>
-brew install --cask megadevelopers/tap/<token>
+brew audit --cask --new --online ilyabirman/tap/<token>
+brew install --cask ilyabirman/tap/<token>
+brew install sevenzip   # bump.sh reads the archives with it
 scripts/bump.sh <token>
 ```
 

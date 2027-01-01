@@ -7,7 +7,7 @@ severity_min: "high"
 
 ## Instructions
 
-The daily `bump` workflow updates every cask with `scripts/bump.sh`, which rewrites only the `version` and `sha256` lines. Check that a cask:
+The scheduled `bump` workflow updates every cask with `scripts/bump.sh`, which rewrites only the `version` and `sha256` lines. Check that a cask:
 
 - Has a `livecheck` block with `url :url` and `strategy :extract_plist`, so that `brew livecheck` and `brew audit --online` agree with `version`.
   A cask that downloads from this repository's releases, such as `seret.rb`, reads the version from the release tags with `strategy :git` instead.
@@ -15,7 +15,7 @@ The daily `bump` workflow updates every cask with `scripts/bump.sh`, which rewri
 - Ends the `url` with `?v=#{version}` when the author's file name has no version, and keeps a real `sha256`. Flag `sha256 :no_check`: this tap always verifies downloads.
 - Writes `version` and `sha256` on single lines as `version "..."` and `sha256 "..."`, because `bump.sh` edits them with `sed`.
 - Clears the quarantine flag in `postflight_steps` only for an app that is not notarized. A notarized app must not have this block.
-- Installs an `app`, not a `pkg` or an `installer`. Flag `pkg` and `installer`: they run the author's code, and the `bump` workflow installs each updated cask in a job that can push to `main`.
+- Installs an `app`, not a `pkg` or an `installer`. Flag `pkg` and `installer`: they run the author's code during installation, often with administrator rights.
 
 ## Examples
 
